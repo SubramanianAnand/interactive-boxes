@@ -1,0 +1,197 @@
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 900px;
+        width: 100%;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .header h1 {
+        color: #FF6B82;
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .banner {
+        background: linear-gradient(to right, #ff9a9e, #fad0c4);
+        color: white;
+        padding: 15px;
+        border-radius: 10px;
+        text-align: center;
+        font-size: 1.8rem;
+        font-weight: bold;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .product-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+      }
+
+      .product-box {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        width: 250px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .product-box:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+      }
+
+      .product-box.popular {
+        border: 3px solid #ff9a9e;
+        transform: scale(1.05);
+      }
+
+      .popular-tag {
+        position: absolute;
+        top: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #FF6B82;
+        color: white;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: bold;
+      }
+
+      .quantity {
+        font-size: 1.2rem;
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: #333;
+      }
+
+      .discount {
+        color: #FF6B82;
+        font-weight: bold;
+        margin-bottom: 5px;
+      }
+
+      .price {
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin-bottom: 5px;
+      }
+
+      .original-price {
+        text-decoration: line-through;
+        color: #888;
+        font-size: 1rem;
+      }
+
+      .options {
+        margin-top: 15px;
+        flex-grow: 1;
+      }
+
+      .option-title {
+        font-weight: bold;
+        margin-bottom: 8px;
+        color: #555;
+      }
+
+      .option-buttons {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 15px;
+      }
+
+      .option-btn {
+        padding: 8px 12px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        background: white;
+        cursor: pointer;
+        transition: all 0.2s;
+        flex: 1;
+        text-align: center;
+      }
+
+      .option-btn:hover {
+        background: #f5f5f5;
+      }
+
+      .option-btn.selected {
+        background: #FF6B82;
+        color: white;
+        border-color: #FF6B82;
+      }
+
+      .delivery {
+        margin-top: 10px;
+        color: #4caf50;
+        font-weight: bold;
+      }
+
+      .total {
+        font-weight: bold;
+        margin-top: 10px;
+        font-size: 1.2rem;
+      }
+
+      .add-to-cart {
+        background: #FF6B82;
+        color: white;
+        border: none;
+        padding: 12px;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s;
+        margin-top: 15px;
+        width: 100%;
+      }
+
+      .add-to-cart:hover {
+        background: #ff9a9e;
+      }
+
+      .footer {
+        text-align: center;
+        margin-top: 30px;
+        color: #777;
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 768px) {
+        .product-container {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .product-box.popular {
+          transform: none;
+        }
+      }

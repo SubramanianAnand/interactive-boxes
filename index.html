@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Boxes</title>
+    <link href="index.css" rel="stylesheet"/>
+  </head>
+  <body>
+    <div class="container">
+      <div class="banner">YAY! It's BOGO</div>
+
+      <div class="product-container">
+        <!-- Product Option 1 -->
+        <div class="product-box" data-units="1" data-price="10.00">
+          <div class="quantity">1 Unit</div>
+          <div class="discount">10% Off</div>
+          <div class="price">$10.00 USD</div>
+          <div class="original-price">Standard Price $24.00 USD</div>
+
+          <div class="options">
+            <div class="option-title">Size</div>
+            <div class="option-buttons">
+              <div class="option-btn" data-option="size" data-value="#1">
+                #1
+              </div>
+              <div class="option-btn" data-option="size" data-value="#2">
+                #2
+              </div>
+            </div>
+
+            <div class="option-title">Colour</div>
+            <div class="option-buttons">
+              <div
+                class="option-btn selected"
+                data-option="color"
+                data-value="Black"
+              >
+                Black
+              </div>
+              <div class="option-btn" data-option="color" data-value="Colour">
+                Colour
+              </div>
+            </div>
+          </div>
+
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+
+        <!-- Product Option 2 (Most Popular) -->
+        <div class="product-box popular" data-units="2" data-price="18.00">
+          <div class="popular-tag">MOST POPULAR</div>
+          <div class="quantity">2 Unit</div>
+          <div class="discount">20% Off</div>
+          <div class="price">$18.00 USD</div>
+          <div class="original-price">$24.00 USD</div>
+
+          <div class="options">
+            <div class="option-title">Size</div>
+            <div class="option-buttons">
+              <div class="option-btn" data-option="size" data-value="#1">
+                #1
+              </div>
+              <div class="option-btn" data-option="size" data-value="#2">
+                #2
+              </div>
+            </div>
+
+            <div class="option-title">Colour</div>
+            <div class="option-buttons">
+              <div
+                class="option-btn selected"
+                data-option="color"
+                data-value="Black"
+              >
+                Black
+              </div>
+              <div class="option-btn" data-option="color" data-value="Colour">
+                Colour
+              </div>
+            </div>
+          </div>
+
+          <div class="delivery">Free Delivery</div>
+          <div class="total">Total: $18.00 USD</div>
+
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+
+        <!-- Product Option 3 -->
+        <div class="product-box" data-units="3" data-price="24.00">
+          <div class="quantity">3 Unit</div>
+          <div class="discount">30% Off</div>
+          <div class="price">$24.00 USD</div>
+          <div class="original-price">$24.00 USD</div>
+
+          <div class="options">
+            <div class="option-title">Size</div>
+            <div class="option-buttons">
+              <div class="option-btn" data-option="size" data-value="#1">
+                #1
+              </div>
+              <div class="option-btn" data-option="size" data-value="#2">
+                #2
+              </div>
+            </div>
+
+            <div class="option-title">Colour</div>
+            <div class="option-buttons">
+              <div
+                class="option-btn selected"
+                data-option="color"
+                data-value="Black"
+              >
+                Black
+              </div>
+              <div class="option-btn" data-option="color" data-value="Colour">
+                Colour
+              </div>
+            </div>
+          </div>
+
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Handle option selection
+        const optionButtons = document.querySelectorAll(".option-btn");
+
+        optionButtons.forEach((button) => {
+          button.addEventListener("click", function () {
+            const optionType = this.getAttribute("data-option");
+            const parent = this.parentElement;
+
+            // Remove selected class from all buttons in this group
+            parent.querySelectorAll(".option-btn").forEach((btn) => {
+              btn.classList.remove("selected");
+            });
+
+            // Add selected class to clicked button
+            this.classList.add("selected");
+          });
+        });
+
+        // Handle add to cart
+        const addToCartButtons = document.querySelectorAll(".add-to-cart");
+
+        addToCartButtons.forEach((button) => {
+          button.addEventListener("click", function () {
+            const productBox = this.closest(".product-box");
+            const units = productBox.getAttribute("data-units");
+            const price = productBox.getAttribute("data-price");
+
+            // Get selected options
+            const size = productBox
+              .querySelector('.option-btn[data-option="size"].selected')
+              .getAttribute("data-value");
+            const color = productBox
+              .querySelector('.option-btn[data-option="color"].selected')
+              .getAttribute("data-value");
+
+            // Show confirmation
+            alert(
+              `Added to cart: ${units} unit(s) - Size: ${size}, Color: ${color} - Total: $${price}`
+            );
+
+            // Visual feedback
+            const originalText = this.textContent;
+            this.textContent = "Added!";
+            this.style.background = "#4CAF50";
+
+            setTimeout(() => {
+              this.textContent = originalText;
+              this.style.background = "#ff6b35";
+            }, 1500);
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
